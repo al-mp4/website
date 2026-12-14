@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rakzintosh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
   --sea-deep:#0C3F41; --sea:#1D7068; --sea-lit:#58B6A0; --foam:#BFEADB;
@@ -584,6 +584,23 @@ table.sheet{color:#1C1B18}
 .gtag b{color:#fff;font:700 12px var(--mono);text-transform:uppercase}
 @media (max-width:560px){ .note{font-size:12px;width:min(300px,calc(100vw - 24px))} .flag{font-size:7.5px} }
 @media (prefers-reduced-motion: reduce){ .note .cur{animation:none} }
+/* ================= ROUND 3 (ui-ux-pro-max: "Pixel Art" style, Pixel Retro pairing) ================= */
+/* VT323 for all text, Press Start 2P only for a few short display bits. VT323 has a small x-height,
+   so font-size-adjust scales it up to read like the old sizes. */
+:root{--ui:"VT323",ui-monospace,Menlo,monospace;--mono:"VT323",ui-monospace,Menlo,monospace;--pixel:"Press Start 2P",ui-monospace,monospace;--alarm:#D91F2E}
+html{font-size-adjust:.56}
+.login p{font-size:18px;font-weight:400;letter-spacing:0;line-height:1.2}
+.login .tb b,#mbar .app,.welcome h1{font-family:var(--pixel);font-size:10px;letter-spacing:0;font-size-adjust:none}
+.welcome h1{font-size:13px;line-height:1.5}
+.flag{font:8px/1 var(--pixel);font-size-adjust:none;letter-spacing:0;padding:4px 5px 3px 4px}
+.gtag b{font:9px/1 var(--pixel);font-size-adjust:none}
+.note{font-size:18px;line-height:1.35}
+.ico .lbl{letter-spacing:0}
+.btn,.riff .play{font-size:14px}
+.btn.def{font-weight:400}
+.ico,.dot,.btn,.dd button,#mbar>button{cursor:pointer}
+@media (max-width:560px){ .note{font-size:16px} .flag{font-size:6.5px} }
+
 
 @media (max-width:560px){
   #mbar .opt{display:none}
