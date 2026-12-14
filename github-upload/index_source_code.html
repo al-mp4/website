@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rakzintosh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --sea-deep:#0C3F41; --sea:#1D7068; --sea-lit:#58B6A0; --foam:#BFEADB;
@@ -494,10 +494,101 @@ body.phone{--sys:-apple-system,system-ui,"SF Pro Text","Segoe UI Variable Text",
 .pass .row button{border:0;background:none;color:#fff;font:400 16px var(--sys);padding:8px 10px;cursor:pointer}
 
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important} }
+/* ================= THEME: night terminal (wins over the rules above) ================= */
+:root{--bg:#0B191B;--panel:#0F2427;--well:#081416;--line:#2C4A49;--mint:#5EFF88;--alarm:#FF2D3D;--text:#E6F2EC;--muted:#8AA49D;
+  --ui:"Geist",system-ui,"Segoe UI",Arial,sans-serif;--mono:"Space Mono",Menlo,Consolas,monospace;
+  --chrome:var(--panel);--ink:var(--text);--paper:var(--panel);--select:var(--mint);--holly:var(--alarm);--hard:4px 4px 0 #000}
+:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--ui)}
+/* boot + login */
+#boot{background:var(--bg) repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+#power{color:var(--muted);font-family:var(--mono);font-size:12px}
+#power:hover .key svg path,#power:hover .key svg line{stroke:var(--mint)}
+.welcome{background:var(--panel);border:1px solid var(--line);box-shadow:var(--hard);color:var(--text)}
+.welcome h1{font-weight:400;letter-spacing:-.02em}
+.welcome small{color:var(--muted);font-family:var(--mono)}
+.pbar{border-color:var(--line);background:var(--well)}
+.pbar i{background:var(--mint)}
+.ext{color:var(--muted);font-family:var(--mono)}
+.login{background:var(--panel);border:1px solid var(--line);box-shadow:var(--hard);color:var(--text);font-size:14px}
+.login p{font-size:17px;font-weight:300;letter-spacing:-.01em;line-height:1.3}
+.login .q{background:var(--well);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11.5px;line-height:1.55}
+.login input,.form input{background:var(--well);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.login input:focus,.form input:focus{border-color:var(--mint);outline:0}
+.login input[readonly]{background:transparent;color:var(--muted)}
+/* desktop: pixel-mosaic city at night, scanlines on top */
+#desk{background:var(--bg)}
+#wall{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#icons{z-index:2}
+#desk::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+#mbar{background:var(--bg);border-bottom:1px solid var(--line);color:var(--muted);font:11.5px var(--mono)}
+#mbar .app{color:var(--mint);font-weight:700}
+#mbar>button[aria-expanded=true]{background:var(--mint);color:var(--bg)}
+.mstat.gpu{color:var(--alarm);font-family:var(--mono)}
+.mstat svg *{fill:currentColor;stroke:currentColor}
+.dd{background:var(--panel);border:1px solid var(--line);box-shadow:var(--hard);color:var(--text);font:12px var(--mono)}
+.dd button:hover,.dd button:focus-visible{background:var(--mint);color:var(--bg)}
+.dd button[disabled]{color:#4d6a64}
+.dd hr{border-top:1px solid var(--line)}
+.ico .lbl{font:400 var(--lbl)/1.3 var(--mono);color:var(--text);background:rgba(8,20,22,.86);letter-spacing:-.01em}
+.ico.key .lbl{font-weight:700;color:var(--mint)}
+.ico.sel .art{background:rgba(94,255,136,.16);outline:1px solid var(--mint)}
+.ico.sel .lbl{background:var(--mint);color:var(--bg)}
+.ico img{-webkit-user-drag:none;user-drag:none}
+.ico.drag{cursor:grabbing;will-change:transform}
+.flag{position:absolute;left:50%;top:-9px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:4px;white-space:nowrap;pointer-events:none;
+  background:var(--alarm);color:#fff;font:700 8.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 5px 3px 4px;border-radius:2px}
+.flag::before{content:"";width:5px;height:5px;background:#fff}
+.cowpic{width:100%;height:100%;display:block;object-fit:cover;border:1px solid #000;image-rendering:pixelated;border-radius:3px}
+/* windows */
+.win{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;box-shadow:var(--hard)}
+.win.active{border-color:var(--mint)}
+.tb{background:var(--bg);border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+.tb::before{display:none}
+.tb b{background:none;font:400 11.5px var(--mono);color:var(--text)}
+.win:not(.active) .tb b{color:var(--muted);background:none}
+.dot{border:1px solid #000}
+.dot.c{background-color:var(--alarm)}.dot.m{background-color:#F2B840}.dot.z{background-color:#2C4A49}
+.win:not(.active) .dot{background-color:var(--line)}
+.menu{color:var(--muted);border-bottom-color:var(--line);font-family:var(--mono);font-size:11px}
+.well{background:var(--well);border:1px solid var(--line);color:var(--text)}
+.status{color:var(--muted);border-top-color:var(--line);font-family:var(--mono);font-size:10.5px}
+.btn{background:transparent;color:var(--mint);border:1px solid var(--mint);border-radius:6px;box-shadow:none;font:400 12px var(--mono);padding:6px 14px;transition:background-color .1s,color .1s,transform .08s}
+.btn:hover{background:rgba(94,255,136,.1)}
+.btn.def{background:var(--mint);color:var(--bg);font-weight:700}
+.btn.def:hover{background:#86FFA6}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.riff .play{background:transparent;color:var(--mint);border:1px solid var(--mint);border-radius:6px;box-shadow:none;font:12px var(--mono)}
+.riff .msg{color:var(--muted)}
+.riff .msg.ok{color:var(--mint)}
+.form .msg,.login .err{color:#FF7A84}
+.fold{background:var(--well);border-color:var(--line)}
+.fold .empty{color:var(--muted);font-family:var(--mono)}
+.docv{background:#1A3236}
+table.sheet{color:#1C1B18}
+.tag{color:var(--muted);font-family:var(--mono)}
+.page{border:0}
+/* the README: a plain notepad file, not a sticky */
+.win.sticky{background:var(--panel)}
+.win.sticky .tb{background:var(--bg)}
+.win.sticky .tb b{color:var(--text)}
+.note{font:400 13px/1.65 var(--mono);color:var(--text);padding:14px 18px 16px;width:min(360px,calc(100vw - 30px))}
+.note b{color:var(--mint);font-weight:700}
+.note .sig{transform:none;color:var(--muted);margin-top:10px}
+.note .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:var(--mint);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* progress tag: red alert pill, like a found vulnerability */
+.gtag{background:var(--alarm);color:#fff;border:0;box-shadow:none;clip-path:none;border-radius:3px;padding:7px 12px;font:400 12px/1.4 var(--mono);gap:10px}
+.gtag::before{position:static;margin:0;width:7px;height:7px;flex:none;align-self:center;background:#fff;border:0;border-radius:0}
+.gtag b{color:#fff;font:700 12px var(--mono);text-transform:uppercase}
+@media (max-width:560px){ .note{font-size:12px;width:min(300px,calc(100vw - 24px))} .flag{font-size:7.5px} }
+@media (prefers-reduced-motion: reduce){ .note .cur{animation:none} }
+
 @media (max-width:560px){
   #mbar .opt{display:none}
   .mstat.gpu{display:none}
-  .note{font-size:18px;width:min(260px,calc(100vw - 30px))}
+  .note{font-size:12px;width:min(300px,calc(100vw - 24px))}
 }
 </style>
 </head>
@@ -526,6 +617,7 @@ body.phone{--sys:-apple-system,system-ui,"SF Pro Text","Segoe UI Variable Text",
 
 <!-- ================= DESKTOP ================= -->
 <div id="desk" aria-label="Rakzintosh desktop">
+  <canvas id="wall" aria-hidden="true"></canvas>
   <div id="icons"></div>
   <nav id="mbar" aria-label="Menu bar">
     <button class="glyph" data-m="sys" aria-label="System menu"></button>
@@ -796,8 +888,7 @@ async function enter(B, box){
   B.remove(); startDesktop();
 }
 /* phone or desktop? ?phone / ?desk force a mode (?phone&skip jumps past the lock screen) */
-const PHONE = /[#?&]phone/.test(location.href) || (!/[#?&]desk/.test(location.href) &&
-  ((innerWidth < 600 && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0)) || /iPhone|iPod|Android.+Mobile|Windows Phone|Mobi/i.test(navigator.userAgent)));
+const PHONE = false;   // phones get the same desktop (old iPhone mode kept below, switched off)
 
 /* =========================================================
    ICONS (vector)
@@ -1105,7 +1196,9 @@ const APP_OF = {
   'cow_farm_v3_DO_NOT_RUN.exe':['#5E9E44','cow'], 'skeet_loader.exe':['#0B0B10','lock'], 'free_vram.exe':['#5B6E86','gear'],
   'mosh_pit_physics_sim.exe':['#9B2C2C','mosh'], 'definitely_not_a_cheat.dll':['#4A5160','dll'],
 };
+const COW_PIC = 'data:image/webp;base64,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';
 function artFor(name){
+  if (/cow/i.test(name) && !/farm/i.test(name)) { const i = new Image(); i.className = 'cowpic'; i.alt = ''; i.src = COW_PIC; i.draggable = false; return i; }
   if (LOGO_OF[name]) return logoArt(LOGO_OF[name]);
   if (name === 'skeet_loader.exe') return skeetArt();
   if (isImgFile(name)) { const ph = el('div','ph'); ph.appendChild(imgBox(imgItem(name))); return ph; }
@@ -1364,14 +1457,15 @@ function focus(W){ for (const {el:e} of wins.values()) e.classList.toggle('activ
 function drag(W, handle){
   handle.addEventListener('pointerdown', e => {
     if (e.target.closest('button')) return;
-    const sx = e.clientX - W.offsetLeft, sy = e.clientY - W.offsetTop;
-    handle.setPointerCapture(e.pointerId); handle.style.cursor='grabbing';
-    const mv = ev => {
+    if (e.button > 0) return;
+    e.preventDefault();
+    const sx = e.clientX - W.offsetLeft, sy = e.clientY - W.offsetTop, id = e.pointerId; handle.style.cursor='grabbing';
+    const mv = ev => { if (ev.pointerId !== id) return;
       W.style.left = Math.max(-W.offsetWidth+70, Math.min(innerWidth-70, ev.clientX - sx)) + 'px';
       W.style.top  = Math.max(25, Math.min(innerHeight-40, ev.clientY - sy)) + 'px';
     };
-    handle.addEventListener('pointermove', mv);
-    handle.addEventListener('pointerup', () => { handle.removeEventListener('pointermove', mv); handle.style.cursor=''; }, {once:true});
+    const up = ev => { if (ev.pointerId !== id) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); handle.style.cursor=''; };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
 }
 function shake(W){ W.classList.remove('shake'); void W.offsetWidth; W.classList.add('shake'); }
@@ -1408,9 +1502,9 @@ function folderWin(title, items, status){
    ========================================================= */
 function openReadme(x, y){
   return openWin({key:'readme', title:'README_OPEN_ME.txt', cls:'sticky', x, y,
-    body:`<div class="note">hey rakzo.<br>this machine is yours now. it's a mess, sorry. I never clean my desktop either.<br><br>
-      <b>4 things</b> on here are worth finding. each one gives you a little something. put the somethings in order and the box will listen.<br><br>
-      start with your homework. and please don't open the cow farm.<span class="sig">— your secret santa</span></div>`});
+    body:`<div class="note">rakzo,<br><br>merry christmas. this is your computer now. yes it's a disaster. no, I'm not cleaning it.<br><br>
+      there's a lock on your present. the code is hidden in <b>4 places</b> on this desktop. find all four, put them in order, open the box.<br><br>
+      do the homework first. don't open the cow farm. I mean it.<span class="sig">- your secret santa <span class="cur"></span></span></div>`});
 }
 function openMeme(){
   const loss = (pts, col) => `<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 60H100M0 0V60" stroke="#666" stroke-width="1" fill="none"/><path d="${pts}" stroke="${col}" stroke-width="2.5" fill="none"/></svg>`;
@@ -1717,6 +1811,7 @@ function openFile(name){
    DESKTOP LAYOUT (responsive near-grid)
    ========================================================= */
 let CELL = 76, built = '';
+const FLAGS = {'README_OPEN_ME.txt':'unread','homework_DONT_OPEN.txt':'overdue','riffs_to_practice/':'out of tune','server_crash_log_FINAL.txt':'crash x9','skeet_loader.exe':'expired','cow_farm_v3_DO_NOT_RUN.exe':'do not run'};
 const KEY_FILES = ['README_OPEN_ME.txt','homework_DONT_OPEN.txt','riffs_to_practice/','server_crash_log_FINAL.txt','skeet_loader.exe','cow_farm_v3_DO_NOT_RUN.exe'];
 function metrics(){
   const W = innerWidth, H = innerHeight - 24;
@@ -1762,14 +1857,43 @@ function buildIcons(){
     pos[name] = {x, y};
     const b = makeIcon(name);
     b.style.left = x + 'px'; b.style.top = y + 'px';
-    const key = KEY_FILES.includes(name); if (key) b.classList.add('key');
+    const key = KEY_FILES.includes(name); if (key) { b.classList.add('key'); b.appendChild(el('span','flag', FLAGS[name])); }
     b.style.zIndex = key ? 1000 + n : n < SPECIAL.length ? 200 + Math.floor(R()*200) : Math.floor(R()*400);
     frag.appendChild(b);
   });
   box.appendChild(frag);
 }
+function paintWall(){
+  const cv = $('#wall'); if (!cv) return;
+  const src = IMG_DIR + 'web/city_night.jpg', img = new Image();
+  img.onload = () => {
+    const B = 9, ctx = cv.getContext('2d');
+    let cols, rows, cells = [];
+    const pal = [[11,25,27],[16,40,40],[24,58,52],[38,92,70],[60,150,95],[94,255,136]];
+    const build = () => {
+      cols = Math.ceil(innerWidth / B); rows = Math.ceil(innerHeight / B); cv.width = cols; cv.height = rows;
+      const s = Math.max(cols / img.width, rows / img.height), w = img.width * s, h = img.height * s;
+      ctx.drawImage(img, (cols - w) / 2, (rows - h) / 2, w, h);
+      const d = ctx.getImageData(0, 0, cols, rows).data; cells = [];
+      for (let i = 0; i < cols * rows; i++) {
+        const l = (d[i*4]*.3 + d[i*4+1]*.59 + d[i*4+2]*.11) / 255, warm = d[i*4] > d[i*4+2] * 1.35 && l > .45;
+        cells.push(warm && fnv('w' + i) % 3 === 0 ? -1 : Math.min(5, Math.floor(Math.pow(l, 1.25) * 6.2)));
+      }
+      draw();
+    };
+    const put = (i, k) => { ctx.fillStyle = k < 0 ? 'rgb(150,30,36)' : `rgb(${pal[k]})`; ctx.fillRect(i % cols, Math.floor(i / cols), 1, 1); };
+    const draw = () => cells.forEach((k, i) => put(i, k));
+    build();
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+    if (!reduce) setInterval(() => {                 // a few lights flicker, like a city at night
+      for (let n = 0; n < 14; n++) { const i = Math.floor(Math.random() * cells.length), k = cells[i];
+        if (k > 1) { put(i, k + (Math.random() < .5 ? 1 : -1) > 5 ? 5 : k - 1); setTimeout(() => put(i, k), 300 + Math.random() * 900); } }
+    }, 180);
+  };
+  img.src = typeof A === 'function' ? A(src) : src;
+}
 function startDesktop(){
-  desk.classList.add('on');
+  desk.classList.add('on'); paintWall();
   buildIcons();
   const box = $('#icons');
   let sel = null, topZ = 6000;
@@ -1778,12 +1902,21 @@ function startDesktop(){
     const b = e.target.closest('.ico');
     if (!b) { sel && sel.classList.remove('sel'); sel = null; return; }
     sel && sel.classList.remove('sel'); sel = b; b.classList.add('sel'); b.style.zIndex = ++topZ;
-    const ox = e.clientX - b.offsetLeft, oy = e.clientY - b.offsetTop, sx = e.clientX, sy = e.clientY;
-    let moved = false;
-    b.setPointerCapture(e.pointerId);
-    const mv = ev => { if (!moved && Math.hypot(ev.clientX-sx, ev.clientY-sy) < 5) return; moved = true; b.style.left = (ev.clientX-ox)+'px'; b.style.top = (ev.clientY-oy)+'px'; };
-    b.addEventListener('pointermove', mv);
-    b.addEventListener('pointerup', () => { b.removeEventListener('pointermove', mv); if (!moved && e.pointerType === 'touch') openFile(b.dataset.name); }, {once:true});
+    if (e.button > 0) return;
+    e.preventDefault();                       // stops native image drag + text selection, which used to drop the icon mid-drag
+    const x0 = b.offsetLeft, y0 = b.offsetTop, sx = e.clientX, sy = e.clientY, id = e.pointerId;
+    let moved = false, dx = 0, dy = 0, raf = 0;
+    const paint = () => { raf = 0; b.style.transform = `translate(${dx}px,${dy}px)`; };
+    const mv = ev => { if (ev.pointerId !== id) return; dx = ev.clientX - sx; dy = ev.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 4) return; if (!moved) { moved = true; b.classList.add('drag'); }
+      if (!raf) raf = requestAnimationFrame(paint); };
+    const up = ev => { if (ev.pointerId !== id) return;
+      removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      if (raf) cancelAnimationFrame(raf);
+      if (moved) { b.style.transform = ''; b.style.left = (x0 + dx) + 'px'; b.style.top = (y0 + dy) + 'px'; b.classList.remove('drag'); }
+      else if (e.pointerType === 'touch') openFile(b.dataset.name);
+      b.focus({preventScroll:true}); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
   box.addEventListener('dblclick', e => { const b = e.target.closest('.ico'); b && openFile(b.dataset.name); });
   box.addEventListener('keydown', e => { const b = e.target.closest('.ico'); if (b && e.key === 'Enter') { e.preventDefault(); openFile(b.dataset.name); } });
